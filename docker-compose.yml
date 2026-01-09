@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: smkth-ctf-web
+    ports:
+      - "9847:80"  # Port tidak umum
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_USER=root
+      - DB_PASS=smkthctf2026
+      - DB_NAME=smkth_ctf
+    networks:
+      - smkth-network
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: smkth-ctf-db
+    environment:
+      MYSQL_ROOT_PASSWORD: smkthctf2026
+      MYSQL_DATABASE: smkth_ctf
+    volumes:
+      - smkth-db-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - smkth-network
+    restart: unless-stopped
+
+networks:
+  smkth-network:
+    driver: bridge
+
+volumes:
+  smkth-db-data:

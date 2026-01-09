@@ -1,0 +1,10 @@
+# Ignore files that shouldn't be in Docker image
+caraexploit.md
+.git
+.gitignore
+*.md
+!README.md
+docker-compose.yml
+.env
+.DS_Store
+*.log
